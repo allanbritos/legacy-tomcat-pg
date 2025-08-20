@@ -1,0 +1,33 @@
+version: "3.8"
+
+networks:
+  dev_network:
+    driver: bridge
+
+services:
+  tomcat:
+    image: tomcat9
+    container_name: tomcat9
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./conf:/usr/local/tomcat/conf:rw
+      - ./webapps/context.xml:/usr/local/tomcat/webapps/manager/META-INF/context.xml:ro
+      - ./webapps/context.xml:/usr/local/tomcat/webapps/host-manager/META-INF/context.xml:ro
+    networks:
+      - dev_network
+    #restart: always
+  postgres:
+    image: postgres:9.2
+    container_name: postgres-92
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./pgdata:/var/lib/postgresql/data:rw
+    networks:
+      - dev_network
+    restart: always
